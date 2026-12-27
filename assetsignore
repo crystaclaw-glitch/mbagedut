@@ -1,0 +1,7 @@
+worker.js
+wrangler.json
+.assetsignore
+.wrangler
+.dev.vars
+.git
+node_modules

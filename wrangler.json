@@ -1,0 +1,6 @@
+{
+  "name": "happy-birthday-maera",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-27",
+  "assets": { "directory": "./", "binding": "ASSETS" }
+}
