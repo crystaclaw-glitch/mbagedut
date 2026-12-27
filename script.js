@@ -1,8 +1,5 @@
 // ✏️ Ganti nama panggilannya di sini
 const NAME = "Maera";
-// ✏️ Isi token bot (dari @BotFather) dan ID akun penerima notif (dari @userinfobot)
-const BOT_TOKEN = "ISI_TOKEN_BOT";
-const CHAT_ID = "ISI_ID_AKUN";
 const $=s=>document.querySelector(s), S=[...document.querySelectorAll('.slide')];
 $('#nm').textContent=NAME; let c=0;
 // dots
@@ -48,7 +45,7 @@ function kirimWish(){
  const w=$('#wi').value.trim();
  if(!w||w===terkirim)return; // kosong atau sudah dikirim
  terkirim=w;
- fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:`🎂 Wish dari ${NAME}:\n\n${w}`})})
+ fetch('/wish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:NAME,wish:w})})
  .then(r=>{if(!r.ok)throw new Error(r.status)})
  .catch(e=>{terkirim='';console.error('Gagal kirim wish:',e)});
 }
