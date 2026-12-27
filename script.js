@@ -1,5 +1,8 @@
 // ✏️ Ganti nama panggilannya di sini
 const NAME = "Maera";
+// ✏️ Isi token bot (dari @BotFather) dan ID akun penerima notif (dari @userinfobot)
+const BOT_TOKEN = "ISI_TOKEN_BOT";
+const CHAT_ID = "ISI_ID_AKUN";
 const $=s=>document.querySelector(s), S=[...document.querySelectorAll('.slide')];
 $('#nm').textContent=NAME; let c=0;
 // dots
@@ -37,9 +40,20 @@ function loop(){x.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.a>.02);
 let out=0;const FL=[...document.querySelectorAll('.fl')],PT=[...document.querySelectorAll('.pt')];
 function off(i){if(FL[i].classList.contains('off'))return;FL[i].classList.add('off');PT[i].classList.add('on');vib(20);if(FL.every(f=>f.classList.contains('off')))done()}
 FL.forEach((f,i)=>f.onclick=e=>{e.stopPropagation();off(i)});
-function done(){if(out)return;out=1;setTimeout(()=>{const b=$('.cake').getBoundingClientRect();burst(b.left+b.width/2,b.top+30,130);$('#wm').classList.add('show');$('#wish').textContent='Your wish is on its way ✨';const w=$('#wi').value.trim();if(w)note('✨ '+w+' ✨',b.left+b.width/2,b.top)},500)}
+function done(){if(out)return;out=1;kirimWish();setTimeout(()=>{const b=$('.cake').getBoundingClientRect();burst(b.left+b.width/2,b.top+30,130);$('#wm').classList.add('show');$('#wish').textContent='Your wish is on its way ✨';const w=$('#wi').value.trim();if(w)note('✨ '+w+' ✨',b.left+b.width/2,b.top)},500)}
 function blow(){FL.forEach((_,i)=>setTimeout(()=>off(i),i*150))}
-$('#wish').onclick=blow;
+// kirim wish ke Telegram
+let terkirim='';
+function kirimWish(){
+ const w=$('#wi').value.trim();
+ if(!w||w===terkirim)return; // kosong atau sudah dikirim
+ terkirim=w;
+ fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:`🎂 Wish dari ${NAME}:\n\n${w}`})})
+ .then(r=>{if(!r.ok)throw new Error(r.status)})
+ .catch(e=>{terkirim='';console.error('Gagal kirim wish:',e)});
+}
+$('#wish').onclick=()=>{blow();if(out)kirimWish()};
+$('#wi').addEventListener('keydown',e=>{if(e.key=='Enter')$('#wish').click()});
 $('#mic').onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ac=new AudioContext(),an=ac.createAnalyser(),d=new Uint8Array(an.fftSize);
  ac.createMediaStreamSource(st).connect(an);toast('Blow gently into your mic 🌬️');
  (function t(){an.getByteTimeDomainData(d);let m=0;d.forEach(v=>m=Math.max(m,Math.abs(v-128)));
